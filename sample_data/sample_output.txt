@@ -1,0 +1,93 @@
+1mcnp     version 6.2    ld=02/20/18                     01/01/24 12:00:00 
+ *************************************************************************                 probid =   01/01/24 12:00:00 
+ i=sample_input.txt o=sample_output.txt                                                                            
+
+         1-       Example MCNP Input Deck - Fuel Pin Cell                                  
+         2-       c ========================================                               
+         3-       c  Cell Cards                                                            
+       ...
+
+
+      comment.  total fission nubar data are being used.
+
+ warning.  material    1 has been set to a conductor.
+
+1cells                                                                                       print table 60
+
+                               atom        gram                                       
+              cell     mat    density     density     volume       mass      pieces importance                      
+
+        1        1        1  4.80000E-02 1.05000E+01 5.27291E-01 5.53656E+00      1  1.0000E+00                      
+        2        2        2  1.00000E-05 1.00000E-03 2.53019E-02 2.53019E-05      1  1.0000E+00                      
+        3        3        3  4.30000E-02 6.50000E+00 7.79646E-02 5.06770E-01      1  1.0000E+00                      
+        4        4        4  1.00000E-01 7.20000E-01 1.50000E+00 1.08000E+00      1  1.0000E+00                      
+        5        5        0  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00      0  0.0000E+00                      
+
+ total                                               2.13040E+00 7.17553E+00
+
+
+1tally        4        nps =     1000000
+           tally type 4    track length estimate of particle flux.                           
+           particle(s): neutrons 
+           
+           this tally is modified by a dose function.
+
+           volumes 
+                   cell:       1                                                                                    
+                         5.27291E-01
+ 
+ cell  1
+      energy   
+       1.0000E-11   0.00000E+00 0.0000
+       1.0000E-09   3.45893E-06 0.0723
+       1.0000E-07   1.24521E-05 0.0412
+       1.0000E-05   4.56234E-04 0.0189
+       1.0000E-03   2.89012E-03 0.0145
+       1.0000E-01   8.76543E-03 0.0098
+       1.0000E+00   4.32109E-03 0.0087
+       5.0000E+00   1.23456E-03 0.0112
+       1.0000E+01   3.45678E-04 0.0156
+       2.0000E+01   5.67890E-05 0.0234
+      total         1.69832E-02 0.0042
+
+
+1tally       14        nps =     1000000
+           tally type 4    track length estimate of particle flux.                           
+           particle(s): neutrons 
+           
+           volumes 
+                   cell:       4                                                                                    
+                         1.50000E+00
+ 
+ cell  4
+      energy   
+       1.0000E-11   0.00000E+00 0.0000
+       1.0000E-09   8.92341E-05 0.0523
+       1.0000E-07   4.56789E-04 0.0312
+       1.0000E-05   1.23456E-03 0.0201
+       1.0000E-03   3.45678E-03 0.0134
+       1.0000E-01   6.78901E-03 0.0089
+       1.0000E+00   2.34567E-03 0.0102
+       5.0000E+00   5.67890E-04 0.0145
+       1.0000E+01   1.23456E-04 0.0189
+       2.0000E+01   2.34567E-05 0.0278
+      total         1.50234E-02 0.0038
+
+
+ ===================================================================
+
+           results of 10 statistical checks for the tally fluctuation chart bin of tally   4
+
+ tfc bin     --mean--      ---------relative error---------      ----variance of the variance----      --figure of merit--
+ behavior    behavior      value   decrease   decrease rate      value   decrease   decrease rate       value     behavior
+ desired      random       <0.10    yes        1/sqrt(nps)       <0.10     yes          1/nps           constant   random
+ observed     random        0.00    yes            yes            0.00     yes           yes             3.24E+04  random
+ passed?       yes          yes     yes            yes             yes     yes           yes                yes      yes
+
+ ===================================================================
+
+      run terminated when 1000000 particle histories were done.
+
+ computer time =    2.34 minutes
+
+ mcnp     version 6.2    probid =  01/01/24 12:00:00 

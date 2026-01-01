@@ -1,0 +1,43 @@
+Example MCNP Input Deck - Fuel Pin Cell
+c ========================================
+c  Cell Cards
+c ========================================
+c Fuel region (UO2)
+1 1 -10.5 -1 imp:n=1    $ UO2 fuel
+c Gap region (Helium)
+2 2 -0.001 1 -2 imp:n=1  $ He gap
+c Clad region (Zircaloy)
+3 3 -6.5 2 -3 imp:n=1   $ Zr clad
+c Moderator region (Water)
+4 4 -0.72 3 -4 5 -6 imp:n=1  $ H2O moderator
+c Void outside (references non-existent surface 99)
+5 0 4:-5:6:99 imp:n=0   $ This references undefined surface 99!
+
+c ========================================
+c  Surface Cards  
+c ========================================
+1 cz 0.4096   $ Fuel outer radius
+2 cz 0.4178   $ Gap outer radius
+3 cz 0.4750   $ Clad outer radius
+4 px 0.63     $ Water right boundary
+5 py -0.63    $ Water bottom boundary
+6 py 0.63     $ Water top boundary
+
+c ========================================
+c  Data Cards
+c ========================================
+c Materials
+m1 92235.80c 0.0007  $ U-235
+   92238.80c 0.0093  $ U-238
+   8016.80c 0.02     $ O-16
+m2 2004.80c 1.0      $ He-4
+m3 40090.80c 1.0     $ Zr-90
+m4 1001.80c 0.667    $ H-1
+   8016.80c 0.333    $ O-16
+c Source definition
+sdef pos=0 0 0 erg=2.5
+c Tallies  
+f4:n 1             $ Flux in fuel
+e4 1e-11 1e-9 1e-7 1e-5 1e-3 0.1 1 5 10 20
+c Run parameters
+nps 1000000
